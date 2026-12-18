@@ -10,20 +10,22 @@ You build it once on your Mac, then send them the app.
 1. Install Python from https://www.python.org/downloads/macos/ (this version includes the Tk GUI library).
 2. In Terminal, in this folder, run:
    ```bash
-   bash build_mac.sh
+   ARCH=x86_64 bash build_mac.sh   # for an Intel Mac
+   ARCH=arm64 bash build_mac.sh    # for an Apple Silicon (M1/M2/M3…) Mac
    ```
+   Leave out `ARCH=` to build for your own Mac's chip. Building for Intel on an Apple Silicon Mac works through Rosetta. The script picks a Python that has Tk (Homebrew's `python3` usually doesn't). To choose one yourself: `PYTHON=/path/to/python3 bash build_mac.sh`.
 3. Zip the app:
    ```bash
-   cd dist && ditto -c -k --keepParent "yt 2 mp3.app" yt2mp3.zip
+   cd dist/x86_64 && ditto -c -k --keepParent "yt 2 mp3.app" yt2mp3-x86_64.zip
    ```
-4. Send `yt2mp3.zip` (AirDrop, Google Drive, etc.).
+4. Send the zip (AirDrop, Google Drive, etc.).
 
 The app includes its own copy of ffmpeg, so the other person doesn't need to install anything.
 
 **First launch on their Mac:** the app isn't signed by Apple, so macOS will block a plain double-click. They should **right-click the app, choose Open, then click Open** (or go to System Settings → Privacy & Security → "Open Anyway"). After that it opens normally.
 
 Notes:
-- Build on the same kind of Mac as theirs if you can: an app built on an Apple Silicon (M1/M2/M3…) Mac won't run on an older Intel Mac, and vice versa.
+- Match the build to their chip (Apple menu → About This Mac: "Chip: Apple M…" means `arm64`, "Processor: Intel…" means `x86_64`). An Intel build also runs on Apple Silicon through Rosetta, but an `arm64` build won't run on Intel. The app needs macOS 10.13 or newer.
 - If downloads start failing months later, YouTube has probably changed something: rebuild with `bash build_mac.sh` to pick up the newest `yt-dlp`.
 
 ## Option B: Run the script directly
@@ -36,3 +38,4 @@ Notes:
    ```bash
    python3 ytmp3.py
    ```
+If you get `No module named '_tkinter'`, your `python3` is probably Homebrew's. Use the python.org one instead (`/usr/local/bin/python3`), or run `brew install python-tk`.
