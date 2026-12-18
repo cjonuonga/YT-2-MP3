@@ -1,7 +1,7 @@
 # YT-2-MP3
-A desktop GUI app that converts YouTube videos to MP3 audio files and saves them to a folder you choose.
+A desktop GUI app that converts YouTube videos and SoundCloud tracks to MP3 audio files and saves them to a folder you choose.
 
-Paste a link, pick a folder with **Browse...** (defaults to `Downloads`, and the app remembers your last choice), and press **Download**.
+Paste one or more links (one per line), pick a folder with **Browse...** (defaults to `Downloads`, and the app remembers your last choice), and press **Download**.
 
 ## Option A: Share a ready-made Mac app (easiest for the other person)
 
